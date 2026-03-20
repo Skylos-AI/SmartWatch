@@ -42,8 +42,10 @@ export function ProductShowcase() {
   const [activeStep, setActiveStep] = useState(0);
 
   return (
-    <section id="how-it-works" className="py-24 relative bg-navy overflow-hidden">
-      <div className="absolute top-1/2 left-0 w-full h-[800px] bg-teal/5 rounded-full blur-[200px] -z-10 pointer-events-none" />
+    <section id="how-it-works" className="py-24 relative bg-navy">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/2 left-0 w-full h-[800px] bg-teal/5 rounded-full blur-[200px] -z-10" />
+      </div>
 
       <div className="container mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto mb-20">
@@ -67,7 +69,7 @@ export function ProductShowcase() {
                 onViewportEnter={() => setActiveStep(index)}
                 viewport={{ margin: "-40% 0px -40% 0px" }}
                 className={cn(
-                  "relative z-10 p-8 rounded-2xl transition-all duration-500",
+                  "relative z-10 p-8 rounded-2xl transition-all duration-500 md:ml-24",
                   activeStep === index 
                     ? "bg-white/5 border border-white/10 shadow-[0_0_40px_rgba(0,212,200,0.1)] opacity-100 ring-1 ring-white/10" 
                     : "opacity-40 scale-[0.98] border border-transparent"
@@ -75,7 +77,7 @@ export function ProductShowcase() {
               >
                 {/* Timeline dot */}
                 <div className={cn(
-                  "absolute -left-[45px] top-12 w-5 h-5 rounded-full border-4 transition-colors duration-500 hidden md:block",
+                  "absolute -left-[65px] top-12 w-5 h-5 rounded-full border-4 transition-colors duration-500 hidden md:block",
                   activeStep === index ? "bg-teal border-navy shadow-[0_0_15px_rgba(0,212,200,0.8)]" : "bg-white/20 border-navy"
                 )} />
 
